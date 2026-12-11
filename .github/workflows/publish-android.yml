@@ -62,12 +62,12 @@ jobs:
           echo "name=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
       - name: Check out the app
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Check out the releases repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ inputs.releases-repo }}
           token: ${{ secrets.releases-token }}
@@ -89,7 +89,7 @@ jobs:
           echo "name=$(jq -r .name "$file")" >> "$GITHUB_OUTPUT"
           echo "file=$(jq -r .name "$file" | tr -cd '[:alnum:]')" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: ${{ inputs.java-version }}
