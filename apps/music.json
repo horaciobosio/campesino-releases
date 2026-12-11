@@ -1,0 +1,19 @@
+{
+  "id": "music",
+  "name": "Campesino Music",
+  "tagline": "Tu música, en tu OneDrive",
+  "description": "",
+  "category": "entretenimiento",
+  "platforms": [
+    "phone",
+    "tv",
+    "auto"
+  ],
+  "minAndroid": "8.0",
+  "package": "app.musicbackup",
+  "license": "propietaria",
+  "source": null,
+  "playStore": null,
+  "status": "estable",
+  "listed": false
+}

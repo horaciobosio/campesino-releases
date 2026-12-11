@@ -1,0 +1,18 @@
+{
+  "id": "sports",
+  "name": "Campesino Sports",
+  "tagline": "Fútbol en vivo",
+  "description": "",
+  "category": "entretenimiento",
+  "platforms": [
+    "phone",
+    "tv"
+  ],
+  "minAndroid": "7.0",
+  "package": "com.campesinosports.futbol",
+  "license": "propietaria",
+  "source": null,
+  "playStore": null,
+  "status": "beta",
+  "listed": true
+}

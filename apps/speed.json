@@ -1,0 +1,18 @@
+{
+  "id": "speed",
+  "name": "Campesino Speed",
+  "tagline": "Mide tu conexión",
+  "description": "",
+  "category": "herramientas",
+  "platforms": [
+    "phone",
+    "tv"
+  ],
+  "minAndroid": "8.0",
+  "package": "com.campesinospeed.app",
+  "license": "propietaria",
+  "source": null,
+  "playStore": null,
+  "status": "estable",
+  "listed": true
+}

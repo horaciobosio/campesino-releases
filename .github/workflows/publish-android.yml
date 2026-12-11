@@ -1,0 +1,204 @@
+# Reusable workflow: an app repo calls it when a vX.Y.Z tag is pushed. It builds the signed
+# APK, writes the release notes from the commits since the previous tag, publishes the APK
+# as a release of this public repo, and records the version in catalogo.json and feed.xml,
+# which the website and the apps read. See README.md for how an app joins.
+name: Publish Android app
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        description: The app's id, the name of its apps/<id>.json file in this repo.
+        type: string
+        required: true
+      apk-path:
+        description: Where the Gradle task leaves the release APK.
+        type: string
+        default: app/build/outputs/apk/release/*.apk
+      gradle-task:
+        type: string
+        default: assembleRelease
+      java-version:
+        type: string
+        default: '17'
+      releases-repo:
+        type: string
+        default: horaciobosio/campesino-releases
+    secrets:
+      keystore-base64:
+        required: true
+      keystore-password:
+        required: true
+      key-alias:
+        required: true
+      key-password:
+        required: true
+      releases-token:
+        description: Fine-grained token with Contents read and write on the releases repo.
+        required: true
+      telegram-bot-token:
+        required: false
+      telegram-chat-id:
+        required: false
+
+# Two apps released at once would both push catalogo.json; one at a time keeps it whole.
+concurrency:
+  group: campesino-catalog
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check the tag is a version
+        id: version
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::Run this on a vMAJOR.MINOR.PATCH tag, not '$GITHUB_REF_NAME'."
+            exit 1
+          fi
+          echo "name=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the app
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check out the releases repo
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.releases-repo }}
+          token: ${{ secrets.releases-token }}
+          path: .campesino-releases
+          fetch-depth: 0
+
+      - name: Compute the versionCode
+        id: code
+        run: echo "value=$(python3 .campesino-releases/scripts/catalog.py code '${{ steps.version.outputs.name }}')" >> "$GITHUB_OUTPUT"
+
+      - name: Read the app's display name
+        id: app
+        run: |
+          file=".campesino-releases/apps/${{ inputs.app }}.json"
+          if [ ! -f "$file" ]; then
+            echo "::error::$file is missing from ${{ inputs.releases-repo }}."
+            exit 1
+          fi
+          echo "name=$(jq -r .name "$file")" >> "$GITHUB_OUTPUT"
+          echo "file=$(jq -r .name "$file" | tr -cd '[:alnum:]')" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      # A public APK must be signed with the same key every time, or Android refuses to
+      # install it over the previous version: an unsigned build stops here.
+      - name: Decode the signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.keystore-base64 }}
+        run: echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+
+      - name: Build
+        env:
+          APP_VERSION_NAME: ${{ steps.version.outputs.name }}
+          APP_VERSION_CODE: ${{ steps.code.outputs.value }}
+          RELEASE_KEYSTORE_PATH: ${{ runner.temp }}/release.keystore
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.keystore-password }}
+          RELEASE_KEY_ALIAS: ${{ secrets.key-alias }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.key-password }}
+        run: |
+          chmod +x gradlew
+          ./gradlew ${{ inputs.gradle-task }} --stacktrace
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.keystore"
+
+      - name: Check the APK is signed and has this version
+        id: apk
+        run: |
+          shopt -s nullglob
+          apks=(${{ inputs.apk-path }})
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "::error::Expected one APK at '${{ inputs.apk-path }}', found ${#apks[@]}."
+            exit 1
+          fi
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          "$tools/apksigner" verify "${apks[0]}"
+          badge="$("$tools/aapt2" dump badging "${apks[0]}" | head -1)"
+          echo "$badge"
+          if [[ "$badge" != *"versionCode='${{ steps.code.outputs.value }}'"* || "$badge" != *"versionName='${{ steps.version.outputs.name }}'"* ]]; then
+            echo "::error::The APK does not carry version ${{ steps.version.outputs.name }} (${{ steps.code.outputs.value }}): build.gradle must read APP_VERSION_NAME and APP_VERSION_CODE."
+            exit 1
+          fi
+          mkdir -p dist
+          out="dist/${{ steps.app.outputs.file }}-${{ steps.version.outputs.name }}.apk"
+          cp "${apks[0]}" "$out"
+          echo "path=$out" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "$out" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "size=$(stat -c%s "$out")" >> "$GITHUB_OUTPUT"
+
+      - name: Write the release notes
+        run: python3 .campesino-releases/scripts/release_notes.py --repo . --tag "$GITHUB_REF_NAME" | tee dist/notes.md
+
+      - name: Publish the APK
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.releases-token }}
+        run: |
+          tag="${{ inputs.app }}-$GITHUB_REF_NAME"
+          # A re-run of the same tag replaces the APK and notes instead of failing.
+          if gh release view "$tag" --repo "${{ inputs.releases-repo }}" > /dev/null 2>&1; then
+            gh release upload "$tag" "${{ steps.apk.outputs.path }}" --repo "${{ inputs.releases-repo }}" --clobber
+            gh release edit "$tag" --repo "${{ inputs.releases-repo }}" --notes-file dist/notes.md
+          else
+            gh release create "$tag" "${{ steps.apk.outputs.path }}" \
+              --repo "${{ inputs.releases-repo }}" \
+              --title "${{ steps.app.outputs.name }} ${{ steps.version.outputs.name }}" \
+              --notes-file dist/notes.md \
+              --latest=false
+          fi
+          echo "url=https://github.com/${{ inputs.releases-repo }}/releases/download/$tag/$(basename "${{ steps.apk.outputs.path }}")" >> "$GITHUB_OUTPUT"
+
+      - name: Record the version in the catalog
+        working-directory: .campesino-releases
+        run: |
+          git config user.name "campesino-bot"
+          git config user.email "campesino-bot@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet
+            python3 scripts/catalog.py add \
+              --app "${{ inputs.app }}" \
+              --version "${{ steps.version.outputs.name }}" \
+              --apk-url "${{ steps.release.outputs.url }}" \
+              --sha256 "${{ steps.apk.outputs.sha256 }}" \
+              --size "${{ steps.apk.outputs.size }}" \
+              --notes-file ../dist/notes.md
+            git add releases.json catalogo.json feed.xml
+            git diff --cached --quiet && exit 0
+            git commit --quiet -m "🔖: ${{ steps.app.outputs.name }} ${{ steps.version.outputs.name }}"
+            git push --quiet && exit 0
+            git reset --quiet --hard "@{u}"
+          done
+          echo "::error::Could not push the catalog after 3 attempts."
+          exit 1
+
+      - name: Announce on Telegram
+        env:
+          BOT: ${{ secrets.telegram-bot-token }}
+          CHAT: ${{ secrets.telegram-chat-id }}
+        run: |
+          if [ -z "$BOT" ] || [ -z "$CHAT" ]; then
+            echo "No Telegram secrets: skipping the announcement."
+            exit 0
+          fi
+          text="$(printf '%s %s\n\n%s\n\nDescargar: %s' "${{ steps.app.outputs.name }}" "${{ steps.version.outputs.name }}" "$(cat dist/notes.md)" "${{ steps.release.outputs.url }}")"
+          curl --fail --silent --show-error "https://api.telegram.org/bot$BOT/sendMessage" \
+            --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$text" > /dev/null

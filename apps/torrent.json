@@ -1,0 +1,17 @@
+{
+  "id": "torrent",
+  "name": "Campesino Torrent",
+  "tagline": "Tus descargas, sin vueltas",
+  "description": "",
+  "category": "herramientas",
+  "platforms": [
+    "phone"
+  ],
+  "minAndroid": "8.0",
+  "package": "app.campesinotorrent",
+  "license": "propietaria",
+  "source": null,
+  "playStore": null,
+  "status": "beta",
+  "listed": false
+}

@@ -1,0 +1,17 @@
+{
+  "id": "pdf",
+  "name": "Campesino PDF",
+  "tagline": "Tus PDF, sin conexión",
+  "description": "",
+  "category": "productividad",
+  "platforms": [
+    "phone"
+  ],
+  "minAndroid": "8.0",
+  "package": "com.campesinopdf.app",
+  "license": "Apache-2.0",
+  "source": null,
+  "playStore": null,
+  "status": "beta",
+  "listed": true
+}

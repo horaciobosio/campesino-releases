@@ -1,0 +1,19 @@
+{
+  "id": "tube",
+  "name": "Campesino Tube+",
+  "tagline": "Videos sin anuncios",
+  "description": "",
+  "category": "entretenimiento",
+  "platforms": [
+    "phone",
+    "tv",
+    "auto"
+  ],
+  "minAndroid": null,
+  "package": "com.campesinotube.app",
+  "license": "GPL-3.0",
+  "source": null,
+  "playStore": null,
+  "status": "beta",
+  "listed": false
+}

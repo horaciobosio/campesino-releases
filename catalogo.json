@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "updated": null,
+  "feed": "https://horaciobosio.github.io/campesino-releases/feed.xml",
+  "apps": [
+    {
+      "id": "countup",
+      "name": "CountUp",
+      "tagline": "Track every day that matters",
+      "description": "",
+      "category": "productividad",
+      "platforms": [
+        "phone",
+        "tv"
+      ],
+      "minAndroid": null,
+      "package": "com.CountUp",
+      "license": "propietaria",
+      "source": null,
+      "playStore": "https://play.google.com/store/apps/details?id=com.CountUp",
+      "status": "estable",
+      "listed": true,
+      "latest": null,
+      "versions": []
+    },
+    {
+      "id": "edition",
+      "name": "Campesino Edition",
+      "tagline": "Edita y sube a YouTube",
+      "description": "",
+      "category": "creadores",
+      "platforms": [
+        "phone"
+      ],
+      "minAndroid": null,
+      "package": null,
+      "license": "propietaria",
+      "source": null,
+      "playStore": null,
+      "status": "estable",
+      "listed": true,
+      "latest": null,
+      "versions": []
+    },
+    {
+      "id": "file",
+      "name": "Campesino File",
+      "tagline": "Tus archivos, en orden",
+      "description": "",
+      "category": "herramientas",
+      "platforms": [
+        "phone",
+        "tv"
+      ],
+      "minAndroid": "6.0",
+      "package": "com.campesinofile.files",
+      "license": "GPL-3.0",
+      "source": null,
+      "playStore": null,
+      "status": "estable",
+      "listed": true,
+      "latest": null,
+      "versions": []
+    },
+    {
+      "id": "music",
+      "name": "Campesino Music",
+      "tagline": "Tu música, en tu OneDrive",
+      "description": "",
+      "category": "entretenimiento",
+      "platforms": [
+        "phone",
+        "tv",
+        "auto"
+      ],
+      "minAndroid": "8.0",
+      "package": "app.musicbackup",
+      "license": "propietaria",
+      "source": null,
+      "playStore": null,
+      "status": "estable",
+      "listed": false,
+      "latest": null,
+      "versions": []
+    },
+    {
+      "id": "pdf",
+      "name": "Campesino PDF",
+      "tagline": "Tus PDF, sin conexión",
+      "description": "",
+      "category": "productividad",
+      "platforms": [
+        "phone"
+      ],
+      "minAndroid": "8.0",
+      "package": "com.campesinopdf.app",
+      "license": "Apache-2.0",
+      "source": null,
+      "playStore": null,
+      "status": "beta",
+      "listed": true,
+      "latest": null,
+      "versions": []
+    },
+    {
+      "id": "speed",
+      "name": "Campesino Speed",
+      "tagline": "Mide tu conexión",
+      "description": "",
+      "category": "herramientas",
+      "platforms": [
+        "phone",
+        "tv"
+      ],
+      "minAndroid": "8.0",
+      "package": "com.campesinospeed.app",
+      "license": "propietaria",
+      "source": null,
+      "playStore": null,
+      "status": "estable",
+      "listed": true,
+      "latest": null,
+      "versions": []
+    },
+    {
+      "id": "sports",
+      "name": "Campesino Sports",
+      "tagline": "Fútbol en vivo",
+      "description": "",
+      "category": "entretenimiento",
+      "platforms": [
+        "phone",
+        "tv"
+      ],
+      "minAndroid": "7.0",
+      "package": "com.campesinosports.futbol",
+      "license": "propietaria",
+      "source": null,
+      "playStore": null,
+      "status": "beta",
+      "listed": true,
+      "latest": null,
+      "versions": []
+    },
+    {
+      "id": "torrent",
+      "name": "Campesino Torrent",
+      "tagline": "Tus descargas, sin vueltas",
+      "description": "",
+      "category": "herramientas",
+      "platforms": [
+        "phone"
+      ],
+      "minAndroid": "8.0",
+      "package": "app.campesinotorrent",
+      "license": "propietaria",
+      "source": null,
+      "playStore": null,
+      "status": "beta",
+      "listed": false,
+      "latest": null,
+      "versions": []
+    },
+    {
+      "id": "tube",
+      "name": "Campesino Tube+",
+      "tagline": "Videos sin anuncios",
+      "description": "",
+      "category": "entretenimiento",
+      "platforms": [
+        "phone",
+        "tv",
+        "auto"
+      ],
+      "minAndroid": null,
+      "package": "com.campesinotube.app",
+      "license": "GPL-3.0",
+      "source": null,
+      "playStore": null,
+      "status": "beta",
+      "listed": false,
+      "latest": null,
+      "versions": []
+    },
+    {
+      "id": "video",
+      "name": "Campesino Video",
+      "tagline": "Graba con la pantalla negra",
+      "description": "",
+      "category": "herramientas",
+      "platforms": [
+        "phone"
+      ],
+      "minAndroid": null,
+      "package": null,
+      "license": "propietaria",
+      "source": null,
+      "playStore": null,
+      "status": "estable",
+      "listed": true,
+      "latest": null,
+      "versions": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "edition",
+  "name": "Campesino Edition",
+  "tagline": "Edita y sube a YouTube",
+  "description": "",
+  "category": "creadores",
+  "platforms": [
+    "phone"
+  ],
+  "minAndroid": null,
+  "package": null,
+  "license": "propietaria",
+  "source": null,
+  "playStore": null,
+  "status": "estable",
+  "listed": true
+}

@@ -1,0 +1,18 @@
+{
+  "id": "countup",
+  "name": "CountUp",
+  "tagline": "Track every day that matters",
+  "description": "",
+  "category": "productividad",
+  "platforms": [
+    "phone",
+    "tv"
+  ],
+  "minAndroid": null,
+  "package": "com.CountUp",
+  "license": "propietaria",
+  "source": null,
+  "playStore": "https://play.google.com/store/apps/details?id=com.CountUp",
+  "status": "estable",
+  "listed": true
+}

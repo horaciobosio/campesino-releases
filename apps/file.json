@@ -1,0 +1,18 @@
+{
+  "id": "file",
+  "name": "Campesino File",
+  "tagline": "Tus archivos, en orden",
+  "description": "",
+  "category": "herramientas",
+  "platforms": [
+    "phone",
+    "tv"
+  ],
+  "minAndroid": "6.0",
+  "package": "com.campesinofile.files",
+  "license": "GPL-3.0",
+  "source": null,
+  "playStore": null,
+  "status": "estable",
+  "listed": true
+}
