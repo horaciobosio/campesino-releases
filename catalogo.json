@@ -84,6 +84,25 @@
       "versions": []
     },
     {
+      "id": "pass",
+      "name": "Campesino Pass",
+      "tagline": "Tus contraseñas, bajo llave",
+      "description": "",
+      "category": "herramientas",
+      "platforms": [
+        "phone"
+      ],
+      "minAndroid": "8.0",
+      "package": "app.campesinopass",
+      "license": "propietaria",
+      "source": null,
+      "playStore": null,
+      "status": "beta",
+      "listed": true,
+      "latest": null,
+      "versions": []
+    },
+    {
       "id": "pdf",
       "name": "Campesino PDF",
       "tagline": "Tus PDF, sin conexión",
