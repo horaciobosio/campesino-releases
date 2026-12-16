@@ -1,0 +1,17 @@
+{
+  "id": "control",
+  "name": "Campesino Control",
+  "tagline": "Encontrá el control de la TV",
+  "description": "",
+  "category": "herramientas",
+  "platforms": [
+    "phone"
+  ],
+  "minAndroid": "8.0",
+  "package": "app.campesinocontrol",
+  "license": "propietaria",
+  "source": null,
+  "playStore": null,
+  "status": "beta",
+  "listed": true
+}
