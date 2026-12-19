@@ -103,6 +103,25 @@
       "versions": []
     },
     {
+      "id": "noticias",
+      "name": "Campesino Noticias",
+      "tagline": "Tus diarios, sin publicidad",
+      "description": "",
+      "category": "entretenimiento",
+      "platforms": [
+        "phone"
+      ],
+      "minAndroid": "8.0",
+      "package": "app.campesinonoticias",
+      "license": "propietaria",
+      "source": null,
+      "playStore": null,
+      "status": "beta",
+      "listed": true,
+      "latest": null,
+      "versions": []
+    },
+    {
       "id": "pass",
       "name": "Campesino Pass",
       "tagline": "Tus contraseñas, bajo llave",
